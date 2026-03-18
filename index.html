@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinguaFlow - Aprenda Idiomas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">&#x1F4DA;</span>
+      <span class="logo-text">LinguaFlow</span>
+    </div>
+
+    <nav class="nav-menu">
+      <button class="nav-item active" data-page="library">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        Biblioteca
+      </button>
+      <button class="nav-item" data-page="reader">
+        <svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>
+        Leitor
+      </button>
+      <button class="nav-item" data-page="vocabulary">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        Vocabulário
+      </button>
+      <button class="nav-item" data-page="stats">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+        Progresso
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="lang-settings">
+        <label>Aprendendo</label>
+        <select id="target-lang">
+          <option value="en">Ingles</option>
+          <option value="es">Espanhol</option>
+          <option value="fr">Frances</option>
+          <option value="de">Alemao</option>
+        </select>
+        <label>Meu idioma</label>
+        <select id="native-lang">
+          <option value="pt">Portugues</option>
+          <option value="es">Espanhol</option>
+          <option value="en">Ingles</option>
+        </select>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- LIBRARY PAGE -->
+    <section id="page-library" class="page active">
+      <div class="page-header">
+        <h1>Biblioteca</h1>
+        <p>Escolha um texto para praticar</p>
+      </div>
+      <div class="lessons-grid" id="lessons-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- READER PAGE -->
+    <section id="page-reader" class="page">
+      <div class="reader-layout">
+
+        <!-- Reader Main Area -->
+        <div class="reader-main">
+          <div class="reader-header">
+            <button class="btn-back" id="btn-back-to-library">
+              <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+              Biblioteca
+            </button>
+            <div class="lesson-info">
+              <h2 id="lesson-title">-</h2>
+              <span id="lesson-lang-badge"></span>
+            </div>
+            <div class="reader-stats">
+              <span class="stat-badge new-words" title="Palavras novas">
+                <span id="stat-new">0</span> novas
+              </span>
+              <span class="stat-badge learning-words" title="Aprendendo">
+                <span id="stat-learning">0</span> aprendendo
+              </span>
+              <span class="stat-badge known-words" title="Conhecidas">
+                <span id="stat-known">0</span> conhecidas
+              </span>
+            </div>
+          </div>
+
+          <div class="text-display" id="text-display">
+            <!-- Tokenized text rendered by JS -->
+          </div>
+
+          <div class="reader-controls">
+            <button class="btn-secondary" id="btn-mark-all-known">Marcar tudo como conhecido</button>
+          </div>
+        </div>
+
+        <!-- Word Info Panel -->
+        <div class="word-panel" id="word-panel">
+          <div class="word-panel-empty" id="panel-empty">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            <p>Clique em uma palavra para ver sua traducao e gerenciar o status</p>
+          </div>
+          <div class="word-panel-content" id="panel-content" style="display:none">
+            <div class="word-header">
+              <h3 id="panel-word"></h3>
+              <button class="btn-icon" id="btn-speak" title="Ouvir pronuncia">
+                <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+              </button>
+            </div>
+
+            <div class="word-status-bar">
+              <button class="status-btn" data-status="1" title="Nivel 1">1</button>
+              <button class="status-btn" data-status="2" title="Nivel 2">2</button>
+              <button class="status-btn" data-status="3" title="Nivel 3">3</button>
+              <button class="status-btn" data-status="4" title="Nivel 4">4</button>
+              <button class="status-btn known" data-status="5" title="Ja sei">&#10003;</button>
+              <button class="status-btn ignored" data-status="-1" title="Ignorar">&#10007;</button>
+            </div>
+
+            <div class="translation-area">
+              <div class="translation-loading" id="translation-loading" style="display:none">
+                <div class="spinner"></div>
+                <span>Traduzindo...</span>
+              </div>
+              <div id="translation-result"></div>
+            </div>
+
+            <div class="user-notes">
+              <label>Minha definicao / notas</label>
+              <textarea id="user-notes-input" placeholder="Adicione sua propria definicao ou notas..."></textarea>
+              <button class="btn-primary btn-sm" id="btn-save-notes">Salvar notas</button>
+            </div>
+
+            <div class="word-examples" id="word-examples">
+              <!-- Example sentences populated by JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VOCABULARY PAGE -->
+    <section id="page-vocabulary" class="page">
+      <div class="page-header">
+        <h1>Vocabulario</h1>
+        <div class="vocab-filters">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="1">Nivel 1</button>
+          <button class="filter-btn" data-filter="2">Nivel 2</button>
+          <button class="filter-btn" data-filter="3">Nivel 3</button>
+          <button class="filter-btn" data-filter="4">Nivel 4</button>
+          <button class="filter-btn" data-filter="5">Conhecidas</button>
+        </div>
+        <input type="text" id="vocab-search" placeholder="Buscar palavra..." class="search-input">
+      </div>
+      <div class="vocab-table-wrapper">
+        <table class="vocab-table">
+          <thead>
+            <tr>
+              <th>Palavra</th>
+              <th>Definicao</th>
+              <th>Status</th>
+              <th>Vistos</th>
+              <th>Acoes</th>
+            </tr>
+          </thead>
+          <tbody id="vocab-list">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+        <div class="vocab-empty" id="vocab-empty" style="display:none">
+          <p>Nenhuma palavra encontrada. Leia um texto e clique nas palavras para comecar!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS PAGE -->
+    <section id="page-stats" class="page">
+      <div class="page-header">
+        <h1>Seu Progresso</h1>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card total-words">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          </div>
+          <div class="stat-value" id="total-known">0</div>
+          <div class="stat-label">Palavras Conhecidas</div>
+        </div>
+        <div class="stat-card lingqs">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+          </div>
+          <div class="stat-value" id="total-lingqs">0</div>
+          <div class="stat-label">LinguaQs (aprendendo)</div>
+        </div>
+        <div class="stat-card lessons-read">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>
+          </div>
+          <div class="stat-value" id="total-lessons">0</div>
+          <div class="stat-label">Textos Lidos</div>
+        </div>
+        <div class="stat-card words-read">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 20h9V4H3v16h9zm-5-6l2.5-3.21 1.79 2.15 2.5-3.22L17 14H7z"/></svg>
+          </div>
+          <div class="stat-value" id="total-words-read">0</div>
+          <div class="stat-label">Palavras Lidas</div>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <h2>Distribuicao do Vocabulario</h2>
+        <div class="vocab-distribution" id="vocab-distribution">
+          <!-- Bars populated by JS -->
+        </div>
+      </div>
+
+      <div class="recent-activity">
+        <h2>Palavras Recentes</h2>
+        <div id="recent-words-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
